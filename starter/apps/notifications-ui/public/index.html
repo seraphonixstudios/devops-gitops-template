@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DevOps Notifications</title>
+    <link rel="stylesheet" href="/public/styles.css">
+  </head>
+  <body>
+    <h1>Deployment Notifications</h1>
+    <div id="toast-container"></div>
+    <div style="margin:16px;">
+      <label>Code</label><input id="code" value="INTERNAL_ERROR" />
+      <label>Message</label><input id="msg" value="Test error" />
+      <label>Status</label><input id="status" value="400" />
+      <button id="trigger">Trigger</button>
+    </div>
+    <script src="/public/toast.js"></script>
+    <script>
+      async function triggerError(){
+        const c = document.getElementById('code').value;
+        const m = document.getElementById('msg').value;
+        const s = document.getElementById('status').value;
+        try {
+          const r = await fetch(`/debug/error?code=${encodeURIComponent(c)}&message=${encodeURIComponent(m)}&status=${encodeURIComponent(s)}`);
+          const d = await r.json();
+          if (!r.ok) {
+            window.showToast(d?.error?.message || 'Error', 'error');
+          } else {
+            window.showToast('Error payload returned', 'success');
+          }
+        } catch (e){ window.showToast('Network error','error'); }
+      }
+      document.getElementById('trigger').addEventListener('click', triggerError);
+    </script>
+  </body>
+  </html>

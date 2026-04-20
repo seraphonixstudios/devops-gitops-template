@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DevOps Notifications</title>
+    <style>
+      body { font-family: Arial, sans-serif; background: #0b1020; color:#fff; padding:20px; }
+      .toast { position: fixed; right: 20px; bottom: 20px; background: #334155; padding: 12px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Deployment Notifications</h1>
+    <p>This is a lightweight UI for testing toast notifications from GitOps events.</p>
+    <div id="toast-container"></div>
+    <script>
+      function showToast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.getElementById('toast-container').appendChild(t); setTimeout(()=>t.remove(),3000); }
+      // Demo: show a welcome toast after load
+      window.addEventListener('load', ()=>{ showToast('GitOps ready.'); });
+    </script>
+  </body>
+  </html>

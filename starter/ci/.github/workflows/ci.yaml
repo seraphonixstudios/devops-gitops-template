@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [ main, develop ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Terraform fmt
+        run: |
+          if [ -d infra/terraform ]; then terraform fmt -recursive; fi
+      - name: Terraform init
+        run: |
+          if [ -d infra/terraform ]; then (cd infra/terraform && terraform init); fi
+      - name: Terraform validate
+        run: |
+          if [ -d infra/terraform ]; then (cd infra/terraform && terraform validate); fi
+      - name: Terraform plan
+        run: |
+          if [ -d infra/terraform ]; then (cd infra/terraform && terraform plan); fi

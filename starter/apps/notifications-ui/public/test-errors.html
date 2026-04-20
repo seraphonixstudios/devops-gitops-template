@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DevOps Errors Test</title>
+    <link rel="stylesheet" href="/public/styles.css">
+  </head>
+  <body>
+    <h1>Test Error Paths</h1>
+    <div class="panel">
+      <label>Code</label><input id="code" value="INTERNAL_ERROR" />
+      <label>Message</label><input id="msg" value="Demo error" />
+      <label>Status</label><input id="status" value="400" />
+      <button id="trigger">Trigger</button>
+    </div>
+    <div id="log" class="response" style="margin-top:12px; white-space: pre-wrap;"></div>
+    <script src="/public/toast.js"></script>
+    <script>
+      document.getElementById('trigger').addEventListener('click', async () => {
+        const code = document.getElementById('code').value;
+        const msg = document.getElementById('msg').value;
+        const status = document.getElementById('status').value;
+        try {
+          const r = await fetch(`/debug/error?code=${encodeURIComponent(code)}&message=${encodeURIComponent(msg)}&status=${encodeURIComponent(status)}`);
+          const d = await r.json();
+          if (!r.ok) {
+            window.showToast(d?.error?.message || 'Error', 'error');
+          } else {
+            window.showToast('Error payload returned', 'success');
+          }
+          document.getElementById('log').textContent = JSON.stringify(d, null, 2);
+        } catch (e) {
+          window.showToast('Network error','error');
+        }
+      });
+    </script>
+  </body>
+  </html>
